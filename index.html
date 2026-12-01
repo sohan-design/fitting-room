@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   background-size:7px auto,12px auto;background-repeat:repeat-y}
 
 /* ---------- nav pill ---------- */
-.nav{position:absolute;top:22px;left:48px;right:48px;height:78px;z-index:20;border-radius:6px;overflow:hidden;
+.nav{position:absolute;top:22px;left:48px;right:48px;height:78px;z-index:20;border-radius:6px;overflow:hidden;transform:rotate(-.6deg);
   display:flex;align-items:center;justify-content:space-between;padding:26px 30px 8px;color:#3b220e;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='80'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .32' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .17 0 0 0 0 .05 1.3 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E") 0 0/1600px 100%,
@@ -115,11 +115,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .emptypile{color:var(--cream);opacity:.8;font:600 22px/1.25 var(--hand);padding:8px 6px;grid-column:1/-1}
 
 /* clipboard */
-.board{flex:1;position:relative;background:linear-gradient(180deg,#2a2e2b,#1f2321);border-radius:24px;padding:52px 20px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--lift2);display:flex;min-height:0}
-.clip{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:230px;height:66px;z-index:5;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-.stage{position:relative;flex:1;background:var(--paper);border-radius:4px;min-height:0;overflow:hidden;
+.board{flex:1;position:relative;border-radius:18px;padding:52px 20px 22px;display:flex;min-height:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E"),radial-gradient(120% 80% at 20% 0%,#3b4043 0%,#26292c 45%,#17191b 100%);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.13),inset -2px -3px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.6),var(--lift2)}
+/* paper stack peeking under the top sheet */
+.board::before,.board::after{content:"";position:absolute;left:21px;right:19px;top:53px;bottom:21px;border-radius:3px;background:#e7e3da;box-shadow:0 1px 1px rgba(0,0,0,.35),1px 2px 4px rgba(0,0,0,.25)}
+.board::before{transform:translate(3px,4px) rotate(.7deg);background:#dcd8ce}
+.board::after{transform:translate(-1px,2px) rotate(-.45deg)}
+.board>.stage{z-index:1}
+.clip{position:absolute;left:50%;top:-58px;width:150px;height:auto;z-index:5;transform:translateX(-50%) rotate(68deg);filter:saturate(.92) brightness(.97) drop-shadow(1.5px 3px 2px rgba(0,0,0,.45)) drop-shadow(10px 16px 14px rgba(0,0,0,.3));user-select:none;pointer-events:none}
+.stage{position:relative;flex:1;user-select:none;-webkit-user-select:none;cursor:default;background:var(--paper);border-radius:4px;min-height:0;overflow:hidden;
   box-shadow:0 1px 2px rgba(0,0,0,.25);
-  background-image:linear-gradient(115deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.55) 52%,rgba(255,255,255,0) 64%)}
+  background-image:radial-gradient(170px 38px at 50% 0%,rgba(20,20,15,.32),transparent 100%),radial-gradient(240px 70px at 51% 0%,rgba(20,20,15,.10),transparent 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),linear-gradient(115deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.5) 52%,rgba(255,255,255,0) 64%),radial-gradient(130% 110% at 50% 45%,transparent 70%,rgba(60,50,30,.07) 100%)}
+.stage .dbl{position:absolute;left:22px;bottom:18px;font:600 17px/1 var(--hand);color:#8d918c;pointer-events:none;z-index:1}
+.has-items .stage .dbl{bottom:28px}
+.no-items .stage .dbl{left:50%;transform:translateX(-50%);bottom:22px}
 .stage .hud{position:absolute;left:22px;right:22px;top:16px;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none}
 .stage .hud span:first-child{font:700 26px/1 var(--hand);color:#2a2c2b}
 .stage .hud span:last-child{font:500 11px/1 var(--mono);color:var(--muted)}
@@ -164,19 +172,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .textbtn:disabled{opacity:.35;cursor:not-allowed}
 .fine{font:500 10.5px/1.4 var(--mono);color:var(--cream);opacity:.6;text-align:center;letter-spacing:.02em}
 .spacer{flex:1}
-.card{position:relative;background:var(--paper);padding:30px 22px 18px;transform:rotate(-1.8deg);box-shadow:var(--lift);
-  background-image:linear-gradient(transparent 29px,rgba(70,120,190,.18) 29px,rgba(70,120,190,.18) 30px,transparent 30px),linear-gradient(90deg,transparent 30px,rgba(217,50,43,.3) 30px,rgba(217,50,43,.3) 31px,transparent 31px);
-  background-size:100% 30px,100% 100%;background-position:0 6px,0 0;transition:opacity .35s}
-.card .binder{position:absolute;left:-26px;top:-40px;width:92px;height:92px;transform:rotate(-24deg);filter:var(--objshadow);overflow:visible}
-.card .lbl{display:flex;justify-content:flex-end;margin-bottom:4px}
-.card .lbl button{font:700 19px/1 var(--hand);color:#8b8476}
-.card .lbl button:hover{color:var(--ink)}
+.card{position:relative;background:var(--paper);padding:34px 22px 18px;
+  /* a very slight bow: the card curls away at the left and right edges */
+  transform:perspective(900px) rotate(-1.8deg) rotateY(-3deg) rotateX(1.5deg);
+  border-radius:2px 2px 50% 50% / 2px 2px 7px 7px;
+  box-shadow:1px 1px 1px rgba(0,0,0,.28),4px 7px 9px rgba(0,0,0,.24),14px 22px 26px -8px rgba(0,0,0,.4);
+  background-image:linear-gradient(90deg,rgba(60,50,30,.08) 0%,rgba(60,50,30,0) 16%,rgba(255,255,255,.35) 46%,rgba(255,255,255,0) 70%,rgba(60,50,30,.10) 100%),
+    linear-gradient(transparent 29px,rgba(70,120,190,.18) 29px,rgba(70,120,190,.18) 30px,transparent 30px),linear-gradient(90deg,transparent 30px,rgba(217,50,43,.3) 30px,rgba(217,50,43,.3) 31px,transparent 31px);
+  background-size:100% 100%,100% 30px,100% 100%;background-position:0 0,0 6px,0 0;transition:opacity .35s}
 .card q{display:block;quotes:none;font:600 21px/30px var(--hand);color:#262826;padding-left:20px;transition:opacity .3s}
 .card cite{display:block;font:500 10.5px/1.3 var(--mono);color:#8b8476;margin-top:8px;padding-left:20px;transition:opacity .3s}
 .card.fade q,.card.fade cite{opacity:0}
 
 /* scattered desk things */
 .deco{position:absolute;pointer-events:none;z-index:0;filter:var(--objshadow);overflow:visible}
+.deco.photo{height:auto;user-select:none}
 .deco.float{filter:drop-shadow(2px 3px 2px rgba(4,22,12,.25)) drop-shadow(34px 46px 16px rgba(4,22,12,.28))}
 
 /* ---------- desk log ---------- */
@@ -186,7 +196,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .sheet2 .tape{position:absolute;width:110px;height:28px;background:rgba(239,229,107,.7);clip-path:polygon(3% 0,97% 4%,100% 30%,96% 55%,100% 82%,96% 100%,4% 96%,0 70%,4% 45%,0 18%)}
 .loghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
 .loghead h2{margin:0;font:800 34px/1 var(--ui);letter-spacing:-.045em}
-.loghead span{font:700 24px/1 var(--hand);color:var(--pencil)}
+.loghead span{font:600 18px/1 var(--hand);color:var(--pencil);opacity:.7}
 .lstats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;margin-bottom:28px}
 .lstats .k{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .big{font:700 40px/1 var(--hand);color:#1f2120}
@@ -288,8 +298,6 @@ body.dragging .dropov{display:flex}
   <linearGradient id="g-wire-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".3" stop-color="#c9a457"/><stop offset=".55" stop-color="#f3dc9c"/><stop offset=".8" stop-color="#a88539"/><stop offset="1" stop-color="#e5c97f"/></linearGradient>
   <linearGradient id="g-bc-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2582f"/><stop offset=".55" stop-color="#c8401f"/><stop offset="1" stop-color="#9e2e14"/></linearGradient>
   <linearGradient id="g-bc-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6875c"/><stop offset="1" stop-color="#d9532b"/></linearGradient>
-  <linearGradient id="g-alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f1"/><stop offset=".5" stop-color="#d3d6d9"/><stop offset="1" stop-color="#b9bdc1"/></linearGradient>
-  <linearGradient id="g-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b3f"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>
   <linearGradient id="g-calc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset="1" stop-color="#25272a"/></linearGradient>
   <linearGradient id="g-ckey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f6f2"/><stop offset="1" stop-color="#d6d4cd"/></linearGradient>
   <linearGradient id="g-ckey-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5e63"/><stop offset="1" stop-color="#3a3c40"/></linearGradient>
@@ -312,7 +320,6 @@ body.dragging .dropov{display:flex}
   <!-- scattered things (one light, top-left) -->
 <svg class="deco obj" style="left:334px;top:404px;transform:rotate(16deg) scale(1)" width="34" height="92" viewBox="0 0 34 92"><g fill="none" stroke-linecap="round"><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="#626a71" stroke-width="3.3"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="url(#g-wire)" stroke-width="2.5"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="rgba(255,255,255,.9)" stroke-width=".7" transform="translate(-.55 -.55)"/></g></svg>
 <svg class="deco obj" style="left:350px;top:468px;transform:rotate(-28deg) scale(1)" width="34" height="92" viewBox="0 0 34 92"><g fill="none" stroke-linecap="round"><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="#8a7234" stroke-width="3.3"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="url(#g-wire-gold)" stroke-width="2.5"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="rgba(255,255,255,.9)" stroke-width=".7" transform="translate(-.55 -.55)"/></g></svg>
-<svg class="deco obj" style="right:322px;top:104px;transform:rotate(-12deg)" width="54" height="54" viewBox="0 0 54 54"><path d="M27 3l6.5 15 16 1.5-12 10.5 3.6 16L27 37.6 12.9 46l3.6-16-12-10.5 16-1.5z" fill="#f8f6f1" stroke="#2b2b2b" stroke-width="1.4" stroke-linejoin="round"/><path d="M27 9l4.6 10.7M18 24h8M27 30l-5 9" stroke="rgba(0,0,0,.35)" stroke-width="1" stroke-linecap="round" fill="none"/></svg>
 <svg class="deco obj" style="right:330px;bottom:30px;transform:rotate(-58deg);transform-origin:right" width="274" height="28" viewBox="0 0 274 28"><g><path d="M0 14 L30 3 V25 Z" fill="url(#g-wood)"/><path d="M0 14 L30 3 V9 Z" fill="rgba(255,255,255,.25)"/><path d="M0 14 L9 10.7 V17.3 Z" fill="#2f3033"/>
 <rect x="30" y="3" width="200" height="7.4" fill="#ffd94f"/><rect x="30" y="10.4" width="200" height="7.3" fill="#f2c02c"/><rect x="30" y="17.7" width="200" height="7.3" fill="#c9951a"/>
 <path d="M30 10.4 H230 M30 17.7 H230" stroke="rgba(120,80,0,.25)" stroke-width=".6"/><path d="M30 5 H230" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
@@ -329,11 +336,10 @@ body.dragging .dropov{display:flex}
   <!-- CENTER: clipboard -->
   <section class="col">
     <div class="board">
-      <svg class="clip" viewBox="0 0 230 66"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d7d9d6"/><stop offset="1" stop-color="#9da19e"/></linearGradient></defs>
-        <rect x="18" y="26" width="194" height="34" rx="8" fill="url(#cg)"/><rect x="18" y="52" width="194" height="8" rx="4" fill="#8a8e8b"/>
-        <path d="M70 30V12a10 10 0 0 1 10-10h70a10 10 0 0 1 10 10v18" fill="none" stroke="#b9bcb9" stroke-width="7"/><circle cx="115" cy="42" r="7" fill="#6f736f"/></svg>
+      <img class="clip" src="assets/holder.webp" alt="" width="150" height="145">
       <div class="stage" id="stage">
         <div class="hud"><span id="hudL"></span><span id="hudR"></span></div>
+        <div class="dbl">double-click to add more</div>
         <canvas id="preview" width="10" height="10"></canvas>
         <div class="devtoggle" id="devtoggle"><button data-d="iphone"></button><button data-d="ipad"></button></div>
         <div class="emptystate">
@@ -346,7 +352,7 @@ body.dragging .dropov{display:flex}
         </div>
       </div>
     </div>
-  </section>
+    </section>
 
   <!-- RIGHT: batch + export + quote -->
   <section class="col">
@@ -358,15 +364,7 @@ body.dragging .dropov{display:flex}
     </div>
     <div class="spacer"></div>
     <div class="card" id="note">
-      <svg class="binder" viewBox="0 0 120 120"><g><path d="M34 52 C29 30 24 14 39 9 C50 6 54 18 50 52" fill="none" stroke="#5e656b" stroke-width="4" stroke-linecap="round"/><path d="M34 52 C29 30 24 14 39 9 C50 6 54 18 50 52" fill="none" stroke="url(#g-wire)" stroke-width="3" stroke-linecap="round"/>
-<path d="M86 52 C91 30 96 14 81 9 C70 6 66 18 70 52" fill="none" stroke="#5e656b" stroke-width="4" stroke-linecap="round"/><path d="M86 52 C91 30 96 14 81 9 C70 6 66 18 70 52" fill="none" stroke="url(#g-wire)" stroke-width="3" stroke-linecap="round"/>
-<path d="M18 50 H102 L95 103 Q94 110 87 110 H33 Q26 110 25 103 Z" fill="url(#g-bc-body)"/>
-<path d="M18 50 H102 L100.4 62 H19.6 Z" fill="url(#g-bc-top)"/>
-<path d="M19.6 62 H100.4" stroke="rgba(90,20,5,.45)" stroke-width="1"/><path d="M20 63.5 H100" stroke="rgba(255,190,150,.35)" stroke-width=".8"/>
-<rect x="29" y="45" width="10" height="9" rx="2" fill="#a8371a"/><rect x="81" y="45" width="10" height="9" rx="2" fill="#a8371a"/>
-<path d="M25 103 Q26 110 33 110 H87 Q94 110 95 103 L94.6 99 H25.4 Z" fill="rgba(60,10,0,.22)"/>
-<path d="M22 70 L24 98" stroke="rgba(255,210,180,.22)" stroke-width="2" stroke-linecap="round"/></g></svg>
-      <div class="lbl"><button id="nextQ" title="Another one">another one ↻</button></div>
+      <i class="pin" style="--pc:#d9322b;top:-6px"></i>
       <q id="qText"></q>
       <cite id="qBy"></cite>
     </div>
@@ -375,11 +373,9 @@ body.dragging .dropov{display:flex}
 
 <!-- DESK LOG -->
 <section class="log">
-  <svg class="deco obj" style="right:-190px;top:70px;transform:rotate(-16deg)" width="560" height="380" viewBox="0 0 560 380"><g><rect x="0" y="0" width="560" height="380" rx="26" fill="url(#g-alu)"/><rect x="0.5" y="0.5" width="559" height="379" rx="25.5" fill="none" stroke="rgba(255,255,255,.7)"/>
-<rect x="0" y="0" width="560" height="22" rx="10" fill="#2a2c2f"/><rect x="0" y="16" width="560" height="10" fill="#9fa3a7"/>
-<rect x="30" y="54" width="490" height="196" rx="10" fill="#b5b9bd"/><rect x="30" y="54" width="490" height="196" rx="10" fill="none" stroke="rgba(0,0,0,.12)"/>
-<g fill="rgba(0,0,0,.5)" transform="translate(0 2)"><rect x="40" y="64" width="31" height="31" rx="5"/><rect x="76" y="64" width="31" height="31" rx="5"/><rect x="112" y="64" width="31" height="31" rx="5"/><rect x="148" y="64" width="31" height="31" rx="5"/><rect x="184" y="64" width="31" height="31" rx="5"/><rect x="220" y="64" width="31" height="31" rx="5"/><rect x="256" y="64" width="31" height="31" rx="5"/><rect x="292" y="64" width="31" height="31" rx="5"/><rect x="328" y="64" width="31" height="31" rx="5"/><rect x="364" y="64" width="31" height="31" rx="5"/><rect x="400" y="64" width="31" height="31" rx="5"/><rect x="436" y="64" width="31" height="31" rx="5"/><rect x="472" y="64" width="31" height="31" rx="5"/><rect x="46" y="100" width="31" height="31" rx="5"/><rect x="82" y="100" width="31" height="31" rx="5"/><rect x="118" y="100" width="31" height="31" rx="5"/><rect x="154" y="100" width="31" height="31" rx="5"/><rect x="190" y="100" width="31" height="31" rx="5"/><rect x="226" y="100" width="31" height="31" rx="5"/><rect x="262" y="100" width="31" height="31" rx="5"/><rect x="298" y="100" width="31" height="31" rx="5"/><rect x="334" y="100" width="31" height="31" rx="5"/><rect x="370" y="100" width="31" height="31" rx="5"/><rect x="406" y="100" width="31" height="31" rx="5"/><rect x="442" y="100" width="31" height="31" rx="5"/><rect x="478" y="100" width="31" height="31" rx="5"/><rect x="40" y="136" width="31" height="31" rx="5"/><rect x="76" y="136" width="31" height="31" rx="5"/><rect x="112" y="136" width="31" height="31" rx="5"/><rect x="148" y="136" width="31" height="31" rx="5"/><rect x="184" y="136" width="31" height="31" rx="5"/><rect x="220" y="136" width="31" height="31" rx="5"/><rect x="256" y="136" width="31" height="31" rx="5"/><rect x="292" y="136" width="31" height="31" rx="5"/><rect x="328" y="136" width="31" height="31" rx="5"/><rect x="364" y="136" width="31" height="31" rx="5"/><rect x="400" y="136" width="31" height="31" rx="5"/><rect x="436" y="136" width="31" height="31" rx="5"/><rect x="472" y="136" width="31" height="31" rx="5"/><rect x="46" y="172" width="31" height="31" rx="5"/><rect x="82" y="172" width="31" height="31" rx="5"/><rect x="118" y="172" width="31" height="31" rx="5"/><rect x="154" y="172" width="31" height="31" rx="5"/><rect x="190" y="172" width="31" height="31" rx="5"/><rect x="226" y="172" width="31" height="31" rx="5"/><rect x="262" y="172" width="31" height="31" rx="5"/><rect x="298" y="172" width="31" height="31" rx="5"/><rect x="334" y="172" width="31" height="31" rx="5"/><rect x="370" y="172" width="31" height="31" rx="5"/><rect x="406" y="172" width="31" height="31" rx="5"/><rect x="442" y="172" width="31" height="31" rx="5"/><rect x="478" y="172" width="31" height="31" rx="5"/><rect x="40" y="208" width="31" height="31" rx="5"/><rect x="76" y="208" width="31" height="31" rx="5"/><rect x="112" y="208" width="31" height="31" rx="5"/><rect x="148" y="208" width="31" height="31" rx="5"/><rect x="184" y="208" width="31" height="31" rx="5"/><rect x="220" y="208" width="31" height="31" rx="5"/><rect x="256" y="208" width="31" height="31" rx="5"/><rect x="292" y="208" width="31" height="31" rx="5"/><rect x="328" y="208" width="31" height="31" rx="5"/><rect x="364" y="208" width="31" height="31" rx="5"/><rect x="400" y="208" width="31" height="31" rx="5"/><rect x="436" y="208" width="31" height="31" rx="5"/><rect x="472" y="208" width="31" height="31" rx="5"/></g><g fill="url(#g-key)"><rect x="40" y="64" width="31" height="31" rx="5"/><rect x="76" y="64" width="31" height="31" rx="5"/><rect x="112" y="64" width="31" height="31" rx="5"/><rect x="148" y="64" width="31" height="31" rx="5"/><rect x="184" y="64" width="31" height="31" rx="5"/><rect x="220" y="64" width="31" height="31" rx="5"/><rect x="256" y="64" width="31" height="31" rx="5"/><rect x="292" y="64" width="31" height="31" rx="5"/><rect x="328" y="64" width="31" height="31" rx="5"/><rect x="364" y="64" width="31" height="31" rx="5"/><rect x="400" y="64" width="31" height="31" rx="5"/><rect x="436" y="64" width="31" height="31" rx="5"/><rect x="472" y="64" width="31" height="31" rx="5"/><rect x="46" y="100" width="31" height="31" rx="5"/><rect x="82" y="100" width="31" height="31" rx="5"/><rect x="118" y="100" width="31" height="31" rx="5"/><rect x="154" y="100" width="31" height="31" rx="5"/><rect x="190" y="100" width="31" height="31" rx="5"/><rect x="226" y="100" width="31" height="31" rx="5"/><rect x="262" y="100" width="31" height="31" rx="5"/><rect x="298" y="100" width="31" height="31" rx="5"/><rect x="334" y="100" width="31" height="31" rx="5"/><rect x="370" y="100" width="31" height="31" rx="5"/><rect x="406" y="100" width="31" height="31" rx="5"/><rect x="442" y="100" width="31" height="31" rx="5"/><rect x="478" y="100" width="31" height="31" rx="5"/><rect x="40" y="136" width="31" height="31" rx="5"/><rect x="76" y="136" width="31" height="31" rx="5"/><rect x="112" y="136" width="31" height="31" rx="5"/><rect x="148" y="136" width="31" height="31" rx="5"/><rect x="184" y="136" width="31" height="31" rx="5"/><rect x="220" y="136" width="31" height="31" rx="5"/><rect x="256" y="136" width="31" height="31" rx="5"/><rect x="292" y="136" width="31" height="31" rx="5"/><rect x="328" y="136" width="31" height="31" rx="5"/><rect x="364" y="136" width="31" height="31" rx="5"/><rect x="400" y="136" width="31" height="31" rx="5"/><rect x="436" y="136" width="31" height="31" rx="5"/><rect x="472" y="136" width="31" height="31" rx="5"/><rect x="46" y="172" width="31" height="31" rx="5"/><rect x="82" y="172" width="31" height="31" rx="5"/><rect x="118" y="172" width="31" height="31" rx="5"/><rect x="154" y="172" width="31" height="31" rx="5"/><rect x="190" y="172" width="31" height="31" rx="5"/><rect x="226" y="172" width="31" height="31" rx="5"/><rect x="262" y="172" width="31" height="31" rx="5"/><rect x="298" y="172" width="31" height="31" rx="5"/><rect x="334" y="172" width="31" height="31" rx="5"/><rect x="370" y="172" width="31" height="31" rx="5"/><rect x="406" y="172" width="31" height="31" rx="5"/><rect x="442" y="172" width="31" height="31" rx="5"/><rect x="478" y="172" width="31" height="31" rx="5"/><rect x="40" y="208" width="31" height="31" rx="5"/><rect x="76" y="208" width="31" height="31" rx="5"/><rect x="112" y="208" width="31" height="31" rx="5"/><rect x="148" y="208" width="31" height="31" rx="5"/><rect x="184" y="208" width="31" height="31" rx="5"/><rect x="220" y="208" width="31" height="31" rx="5"/><rect x="256" y="208" width="31" height="31" rx="5"/><rect x="292" y="208" width="31" height="31" rx="5"/><rect x="328" y="208" width="31" height="31" rx="5"/><rect x="364" y="208" width="31" height="31" rx="5"/><rect x="400" y="208" width="31" height="31" rx="5"/><rect x="436" y="208" width="31" height="31" rx="5"/><rect x="472" y="208" width="31" height="31" rx="5"/></g>
-<rect x="150" y="270" width="250" height="100" rx="12" fill="#d8dbde" stroke="rgba(0,0,0,.08)"/><path d="M152 271 H398" stroke="rgba(255,255,255,.8)"/></g></svg>
+  <img class="deco photo" src="assets/binder.webp" alt="" width="150" height="158" style="left:24%;bottom:6px;transform:rotate(14deg);filter:none">
+  <img class="deco obj photo" src="assets/macbook.webp" alt="" width="600" height="534" style="right:-210px;top:40px;transform:rotate(-16deg)">
+<svg class="deco obj" style="left:150px;top:40px;transform:rotate(-62deg) scale(1)" width="34" height="92" viewBox="0 0 34 92"><g fill="none" stroke-linecap="round"><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="#626a71" stroke-width="3.3"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="url(#g-wire)" stroke-width="2.5"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="rgba(255,255,255,.9)" stroke-width=".7" transform="translate(-.55 -.55)"/></g></svg>
   <svg class="deco obj" style="left:-80px;top:230px;transform:rotate(16deg)" width="220" height="356" viewBox="0 0 220 356"><g><rect x="2" y="2" width="216" height="352" rx="22" fill="url(#g-calc)"/><rect x="2.5" y="2.5" width="215" height="351" rx="21.5" fill="none" stroke="rgba(255,255,255,.18)"/>
 <rect x="18" y="20" width="184" height="88" rx="10" fill="#1c1d1f"/><rect x="26" y="40" width="168" height="58" rx="5" fill="url(#g-lcd)"/><rect x="26" y="40" width="168" height="6" rx="3" fill="rgba(0,0,0,.08)"/>
 <text x="186" y="86" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="34" font-weight="700" fill="#2c3326" opacity=".85">2556</text>
@@ -388,7 +384,6 @@ body.dragging .dropov{display:flex}
   <svg class="deco float" style="left:58%;bottom:40px;transform:rotate(-10deg)" width="200" height="132" viewBox="0 0 200 132"><g stroke-linejoin="round"><path d="M6 62 L196 6 L82 76 Z" fill="#fdfdfb"/><path d="M196 6 L104 128 L82 76 Z" fill="#e6e3dc"/><path d="M196 6 L82 76 L92 92 Z" fill="#cfcbc2"/>
 <path d="M196 6 L92 92" stroke="rgba(0,0,0,.12)" stroke-width="1"/><path d="M196 6 L82 76" stroke="rgba(0,0,0,.08)" stroke-width="1"/><path d="M6 62 L196 6" stroke="rgba(255,255,255,.9)" stroke-width="1"/>
 <path d="M40 54 L150 22" stroke="rgba(70,120,190,.18)" stroke-width="1"/><path d="M30 57 L130 28" stroke="rgba(70,120,190,.18)" stroke-width="1"/></g></svg>
-<svg class="deco obj" style="left:150px;top:40px;transform:rotate(-62deg) scale(1)" width="34" height="92" viewBox="0 0 34 92"><g fill="none" stroke-linecap="round"><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="#626a71" stroke-width="3.3"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="url(#g-wire)" stroke-width="2.5"/><path d="M11 24 V66 a5.5 5.5 0 0 0 11 0 V13 a8.5 8.5 0 0 0 -17 0 V72 a11.5 11.5 0 0 0 23 0 V18" stroke="rgba(255,255,255,.9)" stroke-width=".7" transform="translate(-.55 -.55)"/></g></svg>
 
   <div class="sheet2">
     <i class="tape" style="left:-30px;top:14px;transform:rotate(-38deg)"></i>
@@ -430,6 +425,7 @@ body.dragging .dropov{display:flex}
   </div>
 </div>
 
+<script src="quotes.js"></script>
 <script>
 /* =========================================================
    Fitting Room: one file, no dependencies.
@@ -498,6 +494,8 @@ async function addFiles(list) {
   if (first) { sel = first.id; }
   refresh();
 }
+$('#stage').addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); });
+$('#stage').addEventListener('dblclick', e => { window.getSelection()?.removeAllRanges(); if (!e.target.closest('button, input, a')) $('#file').click(); });
 $('#file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
 $('#addBtn').onclick = $('#browseBtn').onclick = () => $('#file').click();
 window.addEventListener('paste', e => {
@@ -662,6 +660,7 @@ function refresh() {
   document.body.classList.toggle('has-items', !!items.length);
   document.body.classList.toggle('no-items', !items.length);
   renderList(); schedulePreview();
+  $('.stage .dbl').textContent = items.length ? 'double-click to add more' : 'or double-click anywhere on the paper';
   const n = { iphone: 0, ipad: 0 }; items.forEach(i => n[i.device]++);
   $('#summary').innerHTML = items.length
     ? ['iphone', 'ipad'].filter(d => n[d]).map(d => `<li>${n[d]} ${SPECS[d].label}${n[d] > 1 ? 's' : ''} <em>→ ${SPECS[d].label}/</em></li>`).join('') + '<li class="done">resize them by hand</li>'
@@ -922,154 +921,15 @@ let tt;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
 
 /* ---------- quotes: written by humans, mostly long dead ---------- */
-const Q = [
-  // Ambrose Bierce, The Devil's Dictionary (1906–1911)
-  ["Plan, v.t. To bother about the best method of accomplishing an accidental result.", "Ambrose Bierce"],
-  ["Telephone, n. An invention of the devil which abrogates some of the advantages of making a disagreeable person keep his distance.", "Ambrose Bierce"],
-  ["Bore, n. A person who talks when you wish him to listen.", "Ambrose Bierce"],
-  ["Patience, n. A minor form of despair, disguised as a virtue.", "Ambrose Bierce"],
-  ["Positive, adj. Mistaken at the top of one's voice.", "Ambrose Bierce"],
-  ["Consult, v.t. To seek another's approval of a course already decided on.", "Ambrose Bierce"],
-  ["Discussion, n. A method of confirming others in their errors.", "Ambrose Bierce"],
-  ["Year, n. A period of three hundred and sixty-five disappointments.", "Ambrose Bierce"],
-  ["Day, n. A period of twenty-four hours, mostly misspent.", "Ambrose Bierce"],
-  ["Admiration, n. Our polite recognition of another's resemblance to ourselves.", "Ambrose Bierce"],
-  ["Applause, n. The echo of a platitude.", "Ambrose Bierce"],
-  ["Egotist, n. A person of low taste, more interested in himself than in me.", "Ambrose Bierce"],
-  ["Achievement, n. The death of endeavor and the birth of disgust.", "Ambrose Bierce"],
-  ["Advice, n. The smallest current coin.", "Ambrose Bierce"],
-  ["Abstainer, n. A weak person who yields to the temptation of denying himself a pleasure.", "Ambrose Bierce"],
-  ["Absurdity, n. A statement or belief manifestly inconsistent with one's own opinion.", "Ambrose Bierce"],
-  ["Accordion, n. An instrument in harmony with the sentiments of an assassin.", "Ambrose Bierce"],
-  ["Alone, adj. In bad company.", "Ambrose Bierce"],
-  ["Brain, n. An apparatus with which we think that we think.", "Ambrose Bierce"],
-  ["Congratulation, n. The civility of envy.", "Ambrose Bierce"],
-  ["Future, n. That period of time in which our affairs prosper, our friends are true and our happiness is assured.", "Ambrose Bierce"],
-  ["Politeness, n. The most acceptable hypocrisy.", "Ambrose Bierce"],
-  ["Prejudice, n. A vagrant opinion without visible means of support.", "Ambrose Bierce"],
-  ["Bigot, n. One who is obstinately and zealously attached to an opinion that you do not entertain.", "Ambrose Bierce"],
-  ["Corporation, n. An ingenious device for obtaining individual profit without individual responsibility.", "Ambrose Bierce"],
-  ["Education, n. That which discloses to the wise and disguises from the foolish their lack of understanding.", "Ambrose Bierce"],
-  ["Painting, n. The art of protecting flat surfaces from the weather and exposing them to the critic.", "Ambrose Bierce"],
-  ["Acquaintance, n. A person whom we know well enough to borrow from, but not well enough to lend to.", "Ambrose Bierce"],
-  ["Apologize, v.i. To lay the foundation for a future offence.", "Ambrose Bierce"],
-  ["Present, n. That part of eternity dividing the domain of disappointment from the realm of hope.", "Ambrose Bierce"],
-  ["Litigation, n. A machine which you go into as a pig and come out of as a sausage.", "Ambrose Bierce"],
-  ["Self-esteem, n. An erroneous appraisement.", "Ambrose Bierce"],
-  ["Quotation, n. The act of repeating erroneously the words of another.", "Ambrose Bierce"],
-  ["Ignoramus, n. A person unacquainted with certain kinds of knowledge familiar to yourself, and having certain other kinds that you know nothing about.", "Ambrose Bierce"],
-  ["Dentist, n. A prestidigitator who, putting metal into your mouth, pulls coins out of your pocket.", "Ambrose Bierce"],
-  ["Truthful, adj. Dumb and illiterate.", "Ambrose Bierce"],
-  ["Mad, adj. Affected with a high degree of intellectual independence.", "Ambrose Bierce"],
-  ["Inventor, n. A person who makes an ingenious arrangement of wheels, levers and springs, and believes it civilization.", "Ambrose Bierce"],
-  ["Hand, n. A singular instrument worn at the end of the human arm and commonly thrust into somebody's pocket.", "Ambrose Bierce"],
-  ["Once, adv. Enough.", "Ambrose Bierce"],
-  ["Famous, adj. Conspicuously miserable.", "Ambrose Bierce"],
-  ["Deliberation, n. The act of examining one's bread to determine which side it is buttered on.", "Ambrose Bierce"],
-  ["Ambition, n. An overmastering desire to be vilified by enemies while living and made ridiculous by friends when dead.", "Ambrose Bierce"],
-  ["Coward, n. One who in a perilous emergency thinks with his legs.", "Ambrose Bierce"],
-  ["Disobedience, n. The silver lining to the cloud of servitude.", "Ambrose Bierce"],
-  ["Erudition, n. Dust shaken out of a book into an empty skull.", "Ambrose Bierce"],
-  ["Hash, x. There is no definition for this word — nobody knows what hash is.", "Ambrose Bierce"],
-  ["Kleptomaniac, n. A rich thief.", "Ambrose Bierce"],
-  ["Noise, n. A stench in the ear.", "Ambrose Bierce"],
-  ["Overwork, n. A dangerous disorder affecting high public functionaries who want to go fishing.", "Ambrose Bierce"],
-  ["Responsibility, n. A detachable burden easily shifted to the shoulders of God, Fate, Fortune, Luck or one's neighbor.", "Ambrose Bierce"],
-  ["Mayonnaise, n. One of the sauces which serve the French in place of a state religion.", "Ambrose Bierce"],
-  ["Monday, n. In Christian countries, the day after the baseball game.", "Ambrose Bierce"],
-  ["Labor, n. One of the processes by which A acquires property for B.", "Ambrose Bierce"],
-  ["Barometer, n. An ingenious instrument which indicates what kind of weather we are having.", "Ambrose Bierce"],
-  ["Cabbage, n. A familiar kitchen-garden vegetable about as large and wise as a man's head.", "Ambrose Bierce"],
-  ["Zeal, n. A certain nervous disorder afflicting the young and inexperienced.", "Ambrose Bierce"],
-  ["Cynic, n. A blackguard whose faulty vision sees things as they are, not as they ought to be.", "Ambrose Bierce"],
-  ["Optimist, n. A proponent of the doctrine that black is white.", "Ambrose Bierce"],
-  ["Logic, n. The art of thinking and reasoning in strict accordance with the limitations and incapacities of the human misunderstanding.", "Ambrose Bierce"],
-  ["Conversation, n. A fair for the display of the minor mental commodities, each exhibitor being too intent upon the arrangement of his own wares to observe those of his neighbor.", "Ambrose Bierce"],
-  ["Lecturer, n. One with his hand in your pocket, his tongue in your ear and his faith in your patience.", "Ambrose Bierce"],
-  ["Eulogy, n. Praise of a person who has either the advantages of wealth and power, or the consideration to be dead.", "Ambrose Bierce"],
-  ["Ocean, n. A body of water occupying about two-thirds of a world made for man — who has no gills.", "Ambrose Bierce"],
-  ["Destiny, n. A tyrant's authority for crime and a fool's excuse for failure.", "Ambrose Bierce"],
-  ["Habit, n. A shackle for the free.", "Ambrose Bierce"],
-  ["Distance, n. The only thing that the rich are willing for the poor to call theirs, and keep.", "Ambrose Bierce"],
-  ["Rational, adj. Devoid of all delusions save those of observation, experience and reflection.", "Ambrose Bierce"],
-
-  // Oscar Wilde
-  ["I can resist everything except temptation.", "Oscar Wilde, Lady Windermere's Fan"],
-  ["Experience is the name everyone gives to their mistakes.", "Oscar Wilde, Lady Windermere's Fan"],
-  ["I always pass on good advice. It is the only thing to do with it. It is never of any use to oneself.", "Oscar Wilde, An Ideal Husband"],
-  ["Nowadays people know the price of everything and the value of nothing.", "Oscar Wilde, The Picture of Dorian Gray"],
-  ["There is only one thing in the world worse than being talked about, and that is not being talked about.", "Oscar Wilde, The Picture of Dorian Gray"],
-  ["To love oneself is the beginning of a lifelong romance.", "Oscar Wilde, An Ideal Husband"],
-  ["I am not young enough to know everything.", "Oscar Wilde, An Ideal Husband"],
-  ["The only way to get rid of a temptation is to yield to it.", "Oscar Wilde, The Picture of Dorian Gray"],
-  ["Punctuality is the thief of time.", "Oscar Wilde, The Picture of Dorian Gray"],
-  ["I am so clever that sometimes I don't understand a single word of what I am saying.", "Oscar Wilde, The Remarkable Rocket"],
-  ["Hard work is simply the refuge of people who have nothing whatever to do.", "Oscar Wilde, The Remarkable Rocket"],
-  ["The truth is rarely pure and never simple.", "Oscar Wilde, The Importance of Being Earnest"],
-  ["I never travel without my diary. One should always have something sensational to read in the train.", "Oscar Wilde, The Importance of Being Earnest"],
-  ["Questions are never indiscreet. Answers sometimes are.", "Oscar Wilde, An Ideal Husband"],
-  ["Moderation is a fatal thing. Nothing succeeds like excess.", "Oscar Wilde, A Woman of No Importance"],
-  ["It is a very sad thing that nowadays there is so little useless information.", "Oscar Wilde"],
-  ["I adore simple pleasures. They are the last refuge of the complex.", "Oscar Wilde, The Picture of Dorian Gray"],
-  ["Always forgive your enemies; nothing annoys them so much.", "Oscar Wilde"],
-
-  // Mark Twain
-  ["Never put off till to-morrow what may be done day after to-morrow just as well.", "Mark Twain"],
-  ["The report of my death was an exaggeration.", "Mark Twain"],
-  ["When angry, count four; when very angry, swear.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Few things are harder to put up with than the annoyance of a good example.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Let us endeavor so to live that when we come to die even the undertaker will be sorry.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Training is everything. The peach was once a bitter almond; cauliflower is nothing but cabbage with a college education.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Put all your eggs in the one basket and — WATCH THAT BASKET.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Nothing so needs reforming as other people's habits.", "Mark Twain, Pudd'nhead Wilson"],
-  ["Man is the only animal that blushes. Or needs to.", "Mark Twain, Following the Equator"],
-  ["There are several good protections against temptations, but the surest is cowardice.", "Mark Twain, Following the Equator"],
-  ["Truth is stranger than fiction, but it is because Fiction is obliged to stick to possibilities; Truth isn't.", "Mark Twain, Following the Equator"],
-  ["Always do right. This will gratify some people and astonish the rest.", "Mark Twain"],
-  ["Get your facts first, and then you can distort them as much as you please.", "Mark Twain"],
-  ["If you tell the truth you don't have to remember anything.", "Mark Twain"],
-  ["Clothes make the man. Naked people have little or no influence on society.", "Mark Twain"],
-
-  // Other old wits
-  ["I like work: it fascinates me. I can sit and look at it for hours.", "Jerome K. Jerome, Three Men in a Boat"],
-  ["It is impossible to enjoy idling thoroughly unless one has plenty of work to do.", "Jerome K. Jerome"],
-  ["It is always the best policy to speak the truth — unless, of course, you are an exceptionally good liar.", "Jerome K. Jerome"],
-  ["I have made this longer than usual because I have not had time to make it shorter.", "Blaise Pascal"],
-  ["Fish and visitors stink after three days.", "Benjamin Franklin"],
-  ["Conscience is the inner voice that warns us somebody may be looking.", "H. L. Mencken"],
-  ["For every complex problem there is an answer that is clear, simple, and wrong.", "H. L. Mencken"],
-  ["Puritanism: the haunting fear that someone, somewhere, may be happy.", "H. L. Mencken"],
-  ["Love is the triumph of imagination over intelligence.", "H. L. Mencken"],
-  ["A cynic is a man who, when he smells flowers, looks around for a coffin.", "H. L. Mencken"],
-  ["Journalism consists largely in saying 'Lord Jones is dead' to people who never knew that Lord Jones was alive.", "G. K. Chesterton"],
-  ["Angels can fly because they take themselves lightly.", "G. K. Chesterton"],
-  ["Everything is funny, as long as it's happening to somebody else.", "Will Rogers"],
-  ["Even if you're on the right track, you'll get run over if you just sit there.", "Will Rogers"],
-  ["It is a good rule in life never to apologize. The right sort of people do not want apologies, and the wrong sort take a mean advantage of them.", "P. G. Wodehouse"],
-
-  // A few modern ones, credited
-  ["I love deadlines. I love the whooshing noise they make as they go by.", "Douglas Adams"],
-  ["Time is an illusion. Lunchtime doubly so.", "Douglas Adams"],
-  ["Anyone can do any amount of work, provided it isn't the work he is supposed to be doing at that moment.", "Robert Benchley"],
-  ["He had the look of one who had drunk the cup of life and found a dead beetle at the bottom.", "P. G. Wodehouse"],
-  ["If not actually disgruntled, he was far from being gruntled.", "P. G. Wodehouse"],
-  ["I refuse to join any club that would have me as a member.", "Groucho Marx"],
-  ["I intend to live forever. So far, so good.", "Steven Wright"],
-  ["Everywhere is within walking distance if you have the time.", "Steven Wright"],
-  ["The trouble with having an open mind, of course, is that people will insist on coming along and trying to put things in it.", "Terry Pratchett"],
-  ["Never go to a doctor whose office plants have died.", "Erma Bombeck"],
-  ["If you had to identify, in one word, the reason why the human race has not achieved, and never will achieve, its full potential, that word would be 'meetings.'", "Dave Barry"],
-  ["Have you ever noticed that anybody driving slower than you is an idiot, and anyone going faster than you is a maniac?", "George Carlin"]
-];
+const Q = (window.QUOTES || []).map(q => Array.isArray(q) ? q : [q, '']);
 for (let i = Q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [Q[i], Q[j]] = [Q[j], Q[i]]; }
 let qi = 0, qTimer;
 function showQuote(next) {
   const note = $('#note');
-  const apply = () => { const [t, a] = Q[qi % Q.length]; $('#qText').textContent = t; $('#qBy').textContent = '— ' + a; note.classList.remove('fade'); };
+  const apply = () => { if (!Q.length) return; const [t, a] = Q[qi % Q.length]; $('#qText').textContent = t; $('#qBy').textContent = a ? '— ' + a : ''; $('#qBy').hidden = !a; note.classList.remove('fade'); };
   if (next) { qi++; note.classList.add('fade'); setTimeout(apply, 320); } else apply();
   clearInterval(qTimer); qTimer = setInterval(() => showQuote(true), 60000);
 }
-$('#nextQ').onclick = () => showQuote(true);
 
 /* ---------- ruler numbers ---------- */
 $('#rnums').innerHTML = Array.from({ length: 40 }, (_, i) => `<span style="left:${(i + 1) * 60}px">${i + 1}</span>`).join('');

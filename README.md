@@ -20,4 +20,4 @@ The repo is connected to Vercel. Pushing to `main` deploys to production automat
 ## Editing
 
 - **Sizes:** edit `SPECS` near the top of the script.
-- **Quotes:** edit the `Q` list.
+- **Quotes:** edit `quotes.js`. It has one quote per line, written as `"quote"` or `["quote", "author"]`. Add new ones at the bottom.
