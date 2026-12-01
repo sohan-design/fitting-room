@@ -1,6 +1,6 @@
 # Fitting Room
 
-Resizes App Store screenshots for the support team. The live site is https://fitting-room-xi.vercel.app.
+Resizes App Store screenshots for the support team. The live site is https://ios-graphics.vercel.app.
 
 Drop screenshots of any size and it:
 
